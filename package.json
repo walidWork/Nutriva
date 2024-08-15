@@ -1,12 +1,15 @@
 {
-  "homepage": "https:",
+  "homepage": "https://walidjokerx.github.io/nutrivaa",
   "name": "2024",
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
   "scripts": {
+    "predeploy": "",
     "start": "nodemon app.js",
-    "watch": "nodemon --ext *"
+    "watch": "nodemon --ext *",
+    "build": "npm run codebuild",
+    "codebuild": "git add . && git commit -m 'Automated build' && git push"
   },
   "keywords": [],
   "author": "",
