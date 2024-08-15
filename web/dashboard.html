@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            height: 100vh;
+            background-color: #f8f9fa;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+       /* Cards */
+.card {
+    border-radius: 10px; /* تغيير شكل الزوايا للبطاقات */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* إضافة ظل للبطاقات */
+    transition: box-shadow 0.3s ease; /* إضافة انتقال لظل البطاقات عند التحويم */
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* تغيير ظل البطاقات عند التحويم */
+}
+
+.card-title {
+    color: #4caf50; /* تغيير لون عناوين البطاقات */
+    font-weight: bold; /* جعل عناوين البطاقات غامقة */
+}
+
+.icon {
+    color: #4caf50; /* تغيير لون أيقونات البطاقات */
+}
+/* Cards Animation */
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+.card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+/* Chart Animation */
+.chart-container {
+    height: 300px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Table Animation */
+.table-container {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.5s;
+}
+/* Chart */
+.chart-container {
+    height: 300px; /* تغيير الارتفاع إلى 300 بكسل */
+    width: 100%; /* تغيير العرض إلى 100% من عرض الحاوية الأم */
+    max-width: 600px; /* تحديد العرض الأقصى للمنحنى إلى 600 بكسل */
+    margin: 0 auto; /* توسيط المنحنى أفقيًا */
+}
+
+/* Table */
+
+        /* Navbar */
+        .navbar-brand {
+    font-weight: 600;
+    color: #4caf50;
+    margin-right: 2rem;
+    animation: slideInLeft 1s ease-in-out;
+    position: relative;
+}
+
+@keyframes slideInLeft {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+    100% {
+        left: 0;
+        opacity: 1;
+    }
+}
+
+.navbar-brand::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #4caf50;
+    transition: width 0.3s ease-in-out;
+}
+
+.navbar-brand:hover::before {
+    width: 100%;
+}
+        .navbar {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem; /* إضافة هامش داخلي للشريط */
+    padding-left: 50%; /* جعل عرض الشريط 100% */
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: #4caf50;
+    margin-right: 2rem; /* إضافة هامش أيمن للشعار */
+}
+
+.nav-link {
+    color: #333;
+    margin-right: 1rem; /* إضافة هامش أيمن للروابط */
+}
+
+.nav-link:hover {
+    color: #4caf50;
+}
+        /* Sidebar */
+        .sidebar-header {
+            padding: 20px;
+            background-color: #4caf50;
+            color: #fff;
+        }
+
+        .sidebar-header .navbar-brand {
+            color: #fff;
+        }
+
+        .list-unstyled a {
+            color: #333;
+            padding: 10px 20px;
+            display: block;
+        }
+
+        .list-unstyled a:hover {
+            background-color: #e9ecef;
+            color: #4caf50;
+        }
+
+        .list-unstyled .active a {
+            background-color: #e9ecef;
+            color: #4caf50;
+        }
+
+        /* Cards */
+        .card-title {
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">Nutriva</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="material-icons"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="material-icons"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="logoutButton"><i class="material-icons"></i> </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        <div class="body-overlay"></div>
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                    <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="viewMessages.html">
+                        <i class="material-icons">mail</i>
+                        <span>View Messages</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html">
+                        <i class="material-icons">person</i>
+                        <span>Register</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addTestimonials.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Testimonials</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSocialMedia.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Social Media</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="Group Members.html">
+                        <i class="material-icons">group</i>
+                        <span>Meet Our Team</span>
+                    </a>
+                </li>
+                    <li>
+                    <a href="addSupplementModal.html">
+                        <i class="material-icons">add_shopping_cart</i>
+                        <span>Add Product</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                    <i class="material-icons">logout</i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+        <!-- Page Content -->
+        <div id="content" class="content">
+            <div id="content" class="content">
+                <div class="container-fluid">
+                    <h2 class="mt-4">Dashboard</h2>
+                    <div class="row justify-content-center">
+                        <div class="card-deck">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title">Active Users</h5>
+                                            <h3 class="card-text">12,345</h3>
+                                        </div>
+                                        <div class="icon">
+                                            <i class="material-icons" style="font-size: 48px;">people</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title">Total Revenue</h5>
+                                            <h3 class="card-text">$254,000</h3>
+                                        </div>
+                                        <div class="icon">
+                                            <i class="material-icons" style="font-size: 48px;">attach_money</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title">New Orders</h5>
+                                            <h3 class="card-text">3,500</h3>
+                                        </div>
+                                        <div class="icon">
+                                            <i class="material-icons" style="font-size: 48px;">shopping_cart</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title">Message Count</h5>
+                                            <h3 class="card-text">25,000</h3>
+                                        </div>
+                                        <div class="icon">
+                                            <i class="material-icons" style="font-size: 48px;">email</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title">Sales Overview</h5>
+                                    <div class="chart-container">
+                                        <canvas id="salesChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                var ctx = document.getElementById('salesChart').getContext('2d');
+                var salesChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+                        datasets: [{
+                            label: 'Sales',
+                            data: [3000, 4000, 5000, 6000, 7000, 8000, 9000],
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        },
+                        animation: {
+                            duration: 1000,
+                            easing: 'easeInOutQuart'
+                        }
+                    }
+                });
+            </script>
+        </body>
+        </html>

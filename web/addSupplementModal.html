@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>crud dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <style>
+         .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        
+    </style>
+  </head>
+  <body>
+  
+    <div class="wrapper">
+        <div class="body-overlay"></div>
+        <!-- Sidebar -->
+        <nav id="sidebar" style="background-color: #f1fbff;">
+            <div class="sidebar-header">
+                <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                    <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="viewMessages.html">
+                        <i class="material-icons">mail</i>
+                        <span>View Messages</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html">
+                        <i class="material-icons">person</i>
+                        <span>Register</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addTestimonials.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Testimonials</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSocialMedia.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Social Media</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="Group Members.html">
+                        <i class="material-icons">group</i>
+                        <span>Meet Our Team</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSupplementModal.html">
+                        <i class="material-icons">add_shopping_cart</i>
+                        <span>Add Product</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                    <i class="material-icons">logout</i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+    </div>
+    
+		<!--------page-content---------------->
+		
+		<div id="content">
+		   
+		   <!--top--navbar----design--------->
+		   
+		   <div class="top-navbar">
+		      <div class="xp-topbar" >
+
+                <!-- Start XP Row -->
+                <div class="row"> 
+                    <!-- Start XP Col -->
+                    <div class="col-2 col-md-1 col-lg-1 order-2 order-md-1 align-self-center">
+                        <div >
+                               <span >
+							   </span>
+                         </div>
+                    </div> 
+                    <!-- End XP Col -->
+
+                    <!-- Start XP Col 
+                    <div class="col-md-5 col-lg-3 order-3 order-md-2">
+                        <div class="xp-searchbar">
+                            <form>
+                                <div class="input-group">
+                                  <input type="search" class="form-control" 
+								  placeholder="Search">
+                                  <div class="input-group-append">
+                                    <button class="btn" type="submit" 
+									id="button-addon2">GO</button>
+                                  </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- End XP Col -->
+
+                    <!-- Start XP Col -->
+                    <div class="col-10 col-md-6 col-lg-11 order-1 order-md-3">
+                        <div class="xp-profilebar text-right">
+							 <nav class="navbar p-0">
+                        <ul >   
+                            <li >
+                                <a >
+                                   <span ></span>
+								   <span ></span>
+                               </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="#"></a>
+                                    </li>
+                                    <li>
+                                        <a href="#"></a>
+                                    </li>
+                                    <li>
+                                        <a href="#"></a>
+                                    </li>
+                                    <li>
+                                        <a href="#"></a>
+                                    </li>
+                                  
+                                </ul>
+                            </li>
+                            <li >
+                                <a  href="#">
+								<span ></span>
+
+								</a>
+                            </li>
+                            <li >
+                                <a >
+								<img />
+								<span></span>
+								</a>
+								<ul >
+                                    <li>
+                                        <a href="#">
+										  <span >
+</span>
+										</a>
+                                    </li>
+                                    <li>
+                                        <a >
+</span></a>
+                                    </li>
+                                    <li>
+                                        <a ><span >
+</span></a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    
+               
+            </nav>
+							
+                        </div>
+                    </div>
+                    <!-- End XP Col -->
+
+                </div> 
+                <!-- End XP Row -->
+
+            </div>
+		
+			
+		   </div>
+		   
+		 <!--------main-content------------->
+      <!-- Add Admin Modal -->
+<div class="modal fade" id="addAdminModal" tabindex="-1" role="dialog" aria-labelledby="addAdminModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addAdminModalLabel">Add New Admin</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="addAdminForm">
+          <div class="form-group">
+            <label for="adminEmail">Email</label>
+            <input type="email" class="form-control" id="adminEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" class="form-control" id="adminPassword" required>
+          </div>
+          <!-- Add more fields as needed -->
+        </form>
+        <p id="addAdminMessage" style="display: none;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="addAdmin()">Add Admin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+         <div class="main-content">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="table-wrapper">
+                  <div class="table-title">
+                    <div class="row">
+                      <div class="col-sm-6 p-0 d-flex justify-content-lg-start justify-content-center">
+                        <h2 class="ml-lg-2">Manage Products</h2>
+                      </div>
+                      <div class="col-sm-6 p-0 d-flex justify-content-lg-end justify-content-center">
+                        <a href="#addProductModal" class="btn btn-success" data-toggle="modal">
+                          <i class="material-icons">&#xE147;</i> <span>Add New Product</span></a>
+                        
+                      </div>
+                      
+                    </div>
+                  </div>
+                  <table class="table table-striped table-hover" >
+                    <thead>
+                      <tr>
+                        <th>
+                          <span class="custom-checkbox">
+                            <input type="checkbox" id="selectAll">
+                            <label for="selectAll"></label>
+                          </span>
+                        </th>
+                        <th>ID</th>                        
+                        <th>Name</th>
+                        <th>Details</th>
+                        <th>Category</th>
+                        <th>mainImage</th>
+                        <th>secondaryImage</th>
+                        <th>Price</th>
+                        <th>Features</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                      <!-- Rows will be populated dynamically here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="clearfix">
+            <div class="hint-text">Showing <b>1</b> out of <b>10</b> products</div>
+            <ul class="pagination">
+              <li class="page-item disabled"><a href="#">Previous</a></li>
+              <li class="page-item"><a href="#" class="page-link">1</a></li>
+              <li class="page-item"><a href="#" class="page-link">2</a></li>
+              <li class="page-item"><a href="#" class="page-link">3</a></li>
+              <li class="page-item"><a href="#" class="page-link">Next</a></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+
+        <div class="modal" id="addProductModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Product</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <form id="addProductForm" enctype="multipart/form-data">
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label for="id">ID</label>
+                                <input type="number" class="form-control" id="id" name="id" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="details">Details</label>
+                                <textarea class="form-control" id="details" name="details" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <input type="text" class="form-control" id="category" name="category" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mainImage">Main Image</label>
+                                <input type="file" class="form-control-file" id="mainImage" name="mainImage">
+                            </div>
+                            <div class="form-group">
+                                <label for="secondaryImage">Secondary Image</label>
+                                <input type="file" class="form-control-file" id="secondaryImage" name="secondaryImage">
+                            </div>
+                            <div class="form-group">
+                                <label>Features</label>
+                                <div id="featuresContainer">
+                                    <div class="feature-item">
+                                        <label for="featureTitle0">Title</label>
+                                        <input type="text" class="form-control" id="featureTitle0" name="featureTitle[]" required>
+                                        <label for="featureText0">Text</label>
+                                        <textarea class="form-control" id="featureText0" name="featureText[]" required></textarea>
+                                        <label for="featureImage0">Image</label>
+                                        <input type="file" class="form-control-file" id="featureImage" name="featureImage[]" multiple>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary" id="addFeature">Add Feature</button>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        
+        <!-- أضف هذا القسم إلى لوحة التحكم الخاصة بك حيث تريد عرض الرسائل -->
+
+            <!-- Delete Product Modal HTML -->
+            <div id="deleteProductModal" class="modal fade">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="deleteProductForm" onsubmit="handleDelete(event)">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Delete Product</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this product?</p>
+                                <input type="hidden" id="deleteProductName">
+                            </div>
+                            <div class="modal-footer">
+                                <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
+                                <input type="submit" class="btn btn-danger" value="Delete">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="modal" id="updateProductModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Update Product</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <form id="updateProductForm" enctype="multipart/form-data">
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label for="updateId">ID</label>
+                                <input type="number" class="form-control" id="updateId" name="id" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="updateName">Name</label>
+                                <input type="text" class="form-control" id="updateName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="updateDetails">Details</label>
+                                <textarea class="form-control" id="updateDetails" name="details" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="updateCategory">Category</label>
+                                <input type="text" class="form-control" id="updateCategory" name="category" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="updateMainImage">Main Image</label>
+                                <input type="file" class="form-control-file" id="updateMainImage" name="mainImage">
+                            </div>
+                            <div class="form-group">
+                                <label for="updateSecondaryImage">Secondary Image</label>
+                                <input type="file" class="form-control-file" id="updateSecondaryImage" name="secondaryImage">
+                            </div>
+                            <div class="form-group">
+                                <label>Features</label>
+                                <div id="updateFeaturesContainer">
+                                    <!-- Features will be populated here -->
+                                </div>
+                                <button type="button" class="btn btn-secondary" id="addUpdateFeature">Add Feature</button>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Update Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+            <!-- Footer -->
+            <footer class="footer">
+              <div class="container-fluid">
+                <div class="footer-in">
+                  <p class="mb-0">&copy; 2024 nutriva design - All Rights Reserved.</p>
+                </div>
+              </div>
+            </footer>
+          </div>
+          
+          <!-- Optional JavaScript -->
+          <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <script type="text/javascript">
+    $(document).ready(function(){
+        $(".xp-menubar").on('click',function(){
+            $('#sidebar').toggleClass('active');
+            $('#content').toggleClass('active');
+        });
+
+        $(".xp-menubar,.body-overlay").on('click',function(){
+            $('#sidebar,.body-overlay').toggleClass('show-nav');
+        });
+    });
+</script>
+<script>// جلب البيانات عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchProducts();
+    });
+    
+    // وظيفة لجلب جميع المنتجات من السيرفر
+    function fetchProducts() {
+        fetch('http://localhost:3000/api/products')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error fetching products: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (Array.isArray(data) && data.length > 0) {
+                    updateTableContent(data);
+                } else {
+                    console.warn('No products found or data is not an array');
+                }
+            })
+            .catch(error => console.error('Fetch error:', error));
+    }
+    
+  // وظيفة لتحديث محتوى الجدول
+  function updateTableContent(products) {
+    const tableBody = document.getElementById('productsTableBody');
+    tableBody.innerHTML = ''; // تفريغ محتوى الجدول
+
+    products.forEach(product => {
+        const mainImageURL = `http://localhost:3000/${product.mainImage.replace(/\\/g, '/')}`;
+        const secondaryImageURL = `http://localhost:3000/${product.secondaryImage.replace(/\\/g, '/')}`;
+
+        const featuresString = product.features 
+            ? product.features.map(feature => 
+                `${feature.title}: ${feature.text} ${feature.image ? `<img src="http://localhost:3000/${feature.image.replace(/\\/g, '/')}" width="50" />` : ''}`
+              ).join('<br/>')
+            : 'No features available';
+
+        const newRow = `
+            <tr data-name="${product.name}">
+                <td>
+                    <span class="custom-checkbox">
+                        <input type="checkbox" id="checkbox${product.id}">
+                        <label for="checkbox${product.id}"></label>
+                    </span>
+                </td>
+                <td>${product.id}</td>
+                <td>${product.name}</td>
+                <td>${product.details}</td>
+                <td>${product.category}</td>
+                <td>
+                    <img src="${mainImageURL}" alt="${product.name}" width="50" onerror="this.onerror=null;">
+                </td>
+                <td>
+                    <img src="${secondaryImageURL}" alt="${product.name}" width="50" onerror="this.onerror=null;">
+                </td>
+                <td>${product.price || 'N/A'}</td>
+                <td>${featuresString}</td>
+                <td>
+                    <a href="#updateProductModal" class="edit" data-toggle="modal" onclick="setUpdateProductDetails('${product.id}', '${product.name}', '${product.details}', '${product.category}')">
+                        <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
+                    </a>
+                    <a href="#deleteProductModal" class="delete" data-toggle="modal" onclick="setDeleteProductName('${product.name}')">
+                        <i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i>
+                    </a>
+                </td>
+            </tr>
+        `;
+        tableBody.insertAdjacentHTML('beforeend', newRow);
+    });
+}
+
+    // دالة لتعيين اسم المنتج للحذف
+    function setDeleteProductName(name) {
+        document.getElementById('deleteProductName').value = name;
+    }
+
+// دالة الحذف
+function handleDelete(event) {
+    event.preventDefault();
+    const name = document.getElementById('deleteProductName').value;
+
+    fetch(`http://localhost:3000/api/products/${name}`, {
+        method: 'DELETE',
+        headers: {
+        'Access-Control-Allow-Origin': '*',
+        // Add other CORS headers if needed
+    }
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            const row = document.querySelector(`tr[data-name='${name}']`);
+            if (row) {
+                row.remove();
+            } else {
+                console.warn(`Element with data-name="${name}" not found in table`);
+            }
+            $('#deleteProductModal').modal('hide');
+            fetchProducts();
+        })
+        .catch(error => {
+            console.error('Error deleting product:', error);
+        });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const featuresContainer = document.getElementById('featuresContainer');
+    const addFeatureButton = document.getElementById('addFeature');
+    let featureCount = 1; // عداد للميزات
+
+    // إضافة ميزة جديدة
+    addFeatureButton.addEventListener('click', function() {
+        const newFeatureItem = document.createElement('div');
+        newFeatureItem.classList.add('feature-item');
+
+        const featureTitle = `featureTitle${featureCount}`;
+        const featureText = `featureText${featureCount}`;
+        const featureImage = `featureImage${featureCount}`;
+
+        newFeatureItem.innerHTML = `
+            <label for="${featureTitle}">Title</label>
+            <input type="text" class="form-control" id="${featureTitle}" name="featureTitle[]" required>
+            <label for="${featureText}">Text</label>
+            <textarea class="form-control" id="${featureText}" name="featureText[]" required></textarea>
+            <label for="${featureImage}">Image</label>
+            <input type="file" class="form-control-file" id="${featureImage}" name="featureImage[]" required>
+        `;
+
+        featuresContainer.appendChild(newFeatureItem);
+        featureCount++;
+    });
+
+    // إضافة المنتج
+    document.getElementById('addProductForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // التحقق من صحة المدخلات
+        const idInput = document.getElementById('id');
+        const nameInput = document.getElementById('name');
+        const detailsInput = document.getElementById('details');
+        const categoryInput = document.getElementById('category');
+
+        if (idInput.value === '' || nameInput.value === '' || detailsInput.value === '' || categoryInput.value === '') {
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        const formData = new FormData(this);
+        console.log('FormData content:', Array.from(formData.entries())); // لطباعة محتوى FormData
+        const submitButton = this.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
+
+        // تعطيل زر الإرسال وتغيير النص
+        submitButton.disabled = true;
+        submitButton.textContent = 'Adding...';
+
+        fetch('http://localhost:3000/api/products', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.text().then(text => { throw new Error(text) });
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Product added:', data);
+            fetchProducts(); // تحديث قائمة المنتجات بعد إضافة منتج جديد
+            $('#addProductModal').modal('hide');
+            alert('Product added successfully!');
+        })
+        .catch(error => {
+            console.error('Error adding product:', error.message);
+            alert(`Failed to add product. ${error.message}`); // عرض رسالة الخطأ
+        })
+        .finally(() => {
+            // إعادة تمكين زر الإرسال وإعادة النص الأصلي
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        });
+    });
+});
+
+
+
+//logout
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const logoutButton = document.getElementById('logoutButton');
+
+        // إضافة حدث للزر Logout
+        logoutButton.addEventListener('click', function() {
+          window.location.href = 'login.html'; // استبدل هذا بالمسار الفعلي لتسجيل الخروج
+        });
+      });
+
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const messageCountBadge = document.getElementById('messageCount');
+
+        // جلب عدد الرسائل من الـ backend
+        function fetchMessageCount() {
+            axios.get('http://127.0.0.1:3000/api/contact/count')  // افترض أن هناك endpoint لإرجاع عدد الرسائل
+                .then(function(response) {
+                    const messageCount = response.data.count;  // افترض أن الاستجابة تحتوي على عدد الرسائل
+                    messageCountBadge.textContent = messageCount;
+                })
+                .catch(function(error) {
+                    console.error('حدث خطأ أثناء جلب عدد الرسائل:', error);
+                });
+        }
+        // استدعاء دالة جلب عدد الرسائل عند تحميل الصفحة
+        fetchMessageCount();
+    });
+    
+    
+
+// update
+
+    function populateUpdateForm(productId) {
+    fetch(`http://localhost:3000/api/products/${productId}`)
+        .then(response => response.json())
+        .then(product => {
+            document.getElementById('updateId').value = product.id;
+            document.getElementById('updateName').value = product.name;
+            document.getElementById('updateDetails').value = product.details;
+            document.getElementById('updateCategory').value = product.category;
+
+            // Handle features
+            const updateFeaturesContainer = document.getElementById('updateFeaturesContainer');
+            updateFeaturesContainer.innerHTML = ''; // Clear the features container
+
+            product.features.forEach((feature, index) => {
+                const featureItem = document.createElement('div');
+                featureItem.classList.add('feature-item');
+
+                const featureTitle = `updateFeatureTitle${index}`;
+                const featureText = `updateFeatureText${index}`;
+                const featureImage = `updateFeatureImage${index}`;
+
+                featureItem.innerHTML = `
+                    <label for="${featureTitle}">Title</label>
+                    <input type="text" class="form-control" id="${featureTitle}" name="featureTitle[]" value="${feature.title}" required>
+                    <label for="${featureText}">Text</label>
+                    <textarea class="form-control" id="${featureText}" name="featureText[]" required>${feature.text}</textarea>
+                    <label for="${featureImage}">Image</label>
+                    <input type="file" class="form-control-file" id="${featureImage}" name="featureImage[]">
+                `;
+
+                updateFeaturesContainer.appendChild(featureItem);
+            });
+        })
+        .catch(error => console.error('Error fetching product details:', error));
+}
+
+
+document.getElementById('updateProductForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const productId = document.getElementById('updateId').value;
+
+    fetch(`http://localhost:3000/api/products/${productId}`, {
+        method: 'PUT',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Product updated:', data);
+        fetchProducts(); // Refresh the product list
+        $('#updateProductModal').modal('hide');
+        alert('Product updated successfully!');
+    })
+    .catch(error => {
+        console.error('Error updating product:', error.message);
+        alert(`Failed to update product. ${error.message}`);
+    });
+});
+
+
+  </script>
+  </body>
+  <</html>

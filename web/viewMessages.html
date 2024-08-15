@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Messages</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            height: 100vh;
+        }
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        #content {
+            width: 100%;
+            padding: 20px;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .container {
+            margin-top: 20px;
+        }
+        .container {
+            max-width: 800px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #dee2e6;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .delete-icon {
+            color: red;
+            cursor: pointer;
+        }
+        .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            height: 100vh;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        #content {
+            width: 100%;
+            padding: 20px;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="body-overlay"></div>
+        <!-- Sidebar -->
+        <nav id="sidebar" style="background-color: #f1fbff;">
+            <div class="sidebar-header">
+                <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                    <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="viewMessages.html">
+                        <i class="material-icons">mail</i>
+                        <span>View Messages</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html">
+                        <i class="material-icons">person</i>
+                        <span>Register</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addTestimonials.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Testimonials</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSocialMedia.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Social Media</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="Group Members.html">
+                        <i class="material-icons">group</i>
+                        <span>Meet Our Team</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSupplementModal.html">
+                        <i class="material-icons">add_shopping_cart</i>
+                        <span>Add Product</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                    <i class="material-icons">logout</i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+
+
+
+
+<div class="container">
+    <h1 class="mb-4">View Messages</h1>
+    <table id="messagesTable" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Messages will be dynamically populated here -->
+        </tbody>
+    </table>
+    
+</div>
+
+
+<!-- نموذج الرد -->
+<div id="replyFormContainer" style="display: none;">
+    <h2>Reply to Message</h2>
+    <form id="replyForm">
+        <div class="form-group">
+            <label for="replyEmail">To:</label>
+            <input type="email" id="replyEmail" class="form-control" readonly>
+        </div>
+        <div class="form-group">
+            <label for="replyMessage">Message:</label>
+            <textarea id="replyMessage" class="form-control" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Reply</button>
+        <button type="button" id="cancelReplyButton" class="btn btn-secondary">Cancel</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const messagesTableBody = document.getElementById('messagesTable').getElementsByTagName('tbody')[0];
+        const backButton = document.getElementById('backButton');
+        const logoutButton = document.getElementById('logoutButton');
+
+        // جلب الرسائل من الـ backend
+        function fetchMessages() {
+            axios.get('http://127.0.0.1:3000/api/contact')
+                .then(function(response) {
+                    const messages = response.data;
+
+                    // تفريغ الجدول قبل إضافة الرسائل الجديدة
+                    messagesTableBody.innerHTML = '';
+
+                    messages.forEach(function(message) {
+                        const row = messagesTableBody.insertRow();
+
+                        const nameCell = row.insertCell(0);
+                        const emailCell = row.insertCell(1);
+                        const messageCell = row.insertCell(2);
+                        const dateCell = row.insertCell(3);
+                        const actionCell = row.insertCell(4);
+
+                        nameCell.textContent = message.name;
+                        emailCell.textContent = message.email;
+                        messageCell.textContent = message.message;
+                        dateCell.textContent = new Date(message.createdAt).toLocaleString();
+
+                        // زر تعديل الرسالة
+                        const editButton = document.createElement('button');
+                        editButton.addEventListener('click', function() {
+                            // اضافة التعديل هنا
+                        });
+
+                        // زر حذف الرسالة
+                        const deleteButton = document.createElement('button');
+                        deleteButton.className = 'btn btn-danger btn-sm ms-1';
+                        deleteButton.innerHTML = '<i class="bi bi-trash"></i> Delete';
+                        deleteButton.addEventListener('click', function() {
+                            deleteMessageByName(message.name);
+                        });
+                        actionCell.appendChild(deleteButton);
+                    });
+                })
+                .catch(function(error) {
+                    console.error('حدث خطأ أثناء جلب الرسائل:', error);
+                });
+        }
+
+        // دالة حذف الرسالة بالاسم
+        function deleteMessageByName(messageName) {
+            axios.delete(`http://127.0.0.1:3000/api/contact/${messageName}`)
+                .then(function(response) {
+                    console.log('تم حذف الرسالة بنجاح:', response.data);
+                    fetchMessages();
+                })
+                .catch(function(error) {
+                    console.error('حدث خطأ أثناء حذف الرسالة:', error);
+                });
+        }
+
+        // استدعاء دالة جلب الرسائل عند تحميل الصفحة
+        fetchMessages();
+
+        // إضافة حدث للزر Back
+        backButton.addEventListener('click', function() {
+            window.location.href = 'addSupplementModal.html'; // استبدل هذا بالمسار الفعلي لصفحة الرجوع
+        });
+
+        // إضافة حدث للزر Logout
+        logoutButton.addEventListener('click', function() {
+            window.location.href = 'login.html'; // استبدل هذا بالمسار الفعلي لتسجيل الخروج
+        });
+    });
+</script>
+
+</body>
+</html>

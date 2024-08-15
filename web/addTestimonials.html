@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add and Manage Social Media Links</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            height: 100vh;
+        }
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        #content {
+            width: 100%;
+            padding: 20px;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px; /* تقليل الحجم */
+            margin-top: 20px;
+        }
+   
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="body-overlay"></div>
+        <!-- Sidebar -->
+        <nav id="sidebar" style="background-color: #f1fbff;">
+            <div class="sidebar-header">
+                <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                    <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="viewMessages.html">
+                        <i class="material-icons">mail</i>
+                        <span>View Messages</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html">
+                        <i class="material-icons">person</i>
+                        <span>Register</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addTestimonials.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Testimonials</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSocialMedia.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Social Media</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="Group Members.html">
+                        <i class="material-icons">group</i>
+                        <span>Meet Our Team</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSupplementModal.html">
+                        <i class="material-icons">add_shopping_cart</i>
+                        <span>Add Product</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                    <i class="material-icons">logout</i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+
+<div class="container">
+    <h2 class="header">Add Testimonial</h2>
+    <form id="testimonialForm">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="beforeImage" class="form-label">Before Image URL</label>
+            <input type="url" class="form-control" id="beforeImage" required>
+        </div>
+        <div class="mb-3">
+            <label for="afterImage" class="form-label">After Image URL</label>
+            <input type="url" class="form-control" id="afterImage" required>
+        </div>
+        <div class="mb-3">
+            <label for="beforeText" class="form-label">Before Text</label>
+            <input type="text" class="form-control" id="beforeText" required>
+        </div>
+        <div class="mb-3">
+            <label for="afterText" class="form-label">After Text</label>
+            <input type="text" class="form-control" id="afterText" required>
+        </div>
+        <div class="mb-3">
+            <label for="quote" class="form-label">Quote</label>
+            <textarea class="form-control" id="quote" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Add Testimonial</button>
+    </form>
+   
+    <div id="testimonialsList" class="mt-4">
+        <h3>Existing Testimonials</h3>
+    </div>
+</div>
+
+<script>
+    document.getElementById('testimonialForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const beforeImage = document.getElementById('beforeImage').value;
+        const afterImage = document.getElementById('afterImage').value;
+        const beforeText = document.getElementById('beforeText').value;
+        const afterText = document.getElementById('afterText').value;
+        const quote = document.getElementById('quote').value;
+
+        axios.post('http://127.0.0.1:3000/api/testimonials', {
+            name: name,
+            beforeImage: beforeImage,
+            afterImage: afterImage,
+            beforeText: beforeText,
+            afterText: afterText,
+            quote: quote
+        })
+        .then(function(response) {
+            alert('Testimonial added successfully!');
+            document.getElementById('testimonialForm').reset();
+            loadTestimonials(); // Reload testimonials list
+        })
+        .catch(function(error) {
+            console.error('Error adding testimonial:', error);
+        });
+    });
+
+    document.getElementById('backButton').addEventListener('click', function() {
+        window.location.href = 'addSupplementModal.html'; // استبدل 'backPage.html' بعنوان صفحة الرجوع
+    });
+
+    document.getElementById('exitButton').addEventListener('click', function() {
+        window.location.href = 'login.html'; // استبدل 'exitPage.html' بعنوان صفحة الخروج
+    });
+
+    function loadTestimonials() {
+        axios.get('http://127.0.0.1:3000/api/testimonials')
+            .then(function(response) {
+                const testimonialsList = document.getElementById('testimonialsList');
+                testimonialsList.innerHTML = '<h3>Existing Testimonials</h3>';
+                response.data.forEach(function(testimonial) {
+                    const testimonialItem = document.createElement('div');
+                    testimonialItem.className = 'testimonial-item';
+                    testimonialItem.innerHTML = `
+                        <h5>${testimonial.name}</h5>
+                        <p>Before: ${testimonial.beforeText}</p>
+                        <p>After: ${testimonial.afterText}</p>
+                        <p>Quote: ${testimonial.quote}</p>
+                        <button class="btn btn-danger" onclick="deleteTestimonial('${testimonial.name}')">Delete</button>
+                    `;
+                    testimonialsList.appendChild(testimonialItem);
+                });
+            })
+            .catch(function(error) {
+                console.error('Error fetching testimonials:', error);
+            });
+    }
+
+    function deleteTestimonial(name) {
+        axios.delete(`http://127.0.0.1:3000/api/testimonials/${name}`)
+            .then(function(response) {
+                alert('Testimonial deleted successfully!');
+                loadTestimonials(); // Reload testimonials list
+            })
+            .catch(function(error) {
+                console.error('Error deleting testimonial:', error);
+            });
+    }
+
+    // Load testimonials on page load
+    window.onload = loadTestimonials;
+</script>
+
+</body>
+</html>

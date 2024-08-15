@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" dir="rtl" dir="rtl">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutriva</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+SK:wght@400..400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/l10n.js/2.0.0/l10n.min.js"></script>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+</head>
+<style>/* General Styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* About Section Styles */
+.about-section {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.9)), 
+  url('path/to/your/background-image.jpg') no-repeat center center;
+  background-size: cover;
+
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('shapes.svg') no-repeat center/cover;
+  opacity: 0.2;
+  animation: shapeAnimation 10s infinite alternate;
+}
+
+.about-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-section h2 {
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #000000;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+  animation: fadeInDown 1s;
+  position: relative;
+  padding-left: 60px;
+}
+
+.about-section h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-image: url('arrow-white.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: arrowBounce 2s infinite ease-in-out;
+}
+
+.about-section p {
+  font-size: 1.1rem;
+  color: #333;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 1s;
+}
+
+.about-section .image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  animation: fadeInLeft 1s;
+}
+
+.about-section .decorative-arrow {
+  position: absolute;
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 80px;
+  background-image: url('decorative-arrow.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: arrowSpin 5s infinite linear;
+}
+
+/* Animations */
+@keyframes shapeAnimation {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  100% {
+    transform: scale(1.2) rotate(10deg);
+  }
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes arrowBounce {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+  }
+}
+
+@keyframes arrowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+</style>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-secondary fixed-top">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#"><span class="h3 text-success" >Nutri</span><span class="h4" >va</span></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              
+              <li class="nav-item">  <a class="nav-link" data-key="home" href="#home">Home</a></li>
+              <li class="nav-item">  <a class="nav-link" data-key="products" href="#products">Products</a>   </li>
+              <li class="nav-item"><a class="nav-link" data-key="about" href="#about">About</a> </li>
+              <li class="nav-item">  <a class="nav-link" data-key="contact" href="#contact">Contact</a> </li>
+          </ul>
+          
+          <div class="search-container">
+            <div class="search-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <div class="search-input">
+              <input data-key="search_placeholder" type="text" id="searchInput" placeholder="Search..." onkeyup="searchProducts()">
+            </div>
+          </div>
+        </div>
+    </nav>
+    <section id="home">
+      <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </ol>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="image/sa.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption  ">
+              <h5 data-key="title">Welcome in Nutriva world</h5>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio aliquam sint vero dolorum eos quod.</p>
+              <p><a href="#" class="btn btn-primary mt-3">Learn more</a></p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="image/soo.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption ">
+              <h5 data-key="carousel_2">Second slide label</h5>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio aliquam sint vero dolorum eos quod.</p>
+              <p><a href="#" class="btn btn-primary mt-3" data-key="learn_more">Learn more</a></p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="image/ao.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption ">
+              <h5 data-key="carousel_3">Third slide label</h5>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio aliquam sint vero dolorum eos quod.</p>
+              <p><a href="#" class="btn btn-primary mt-3"  data-key="learn_more">Learn more</a></p>            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+
+
+    </section>
+
+      <section id="products" class="section-padding bg-light "  >
+        <div class="container">
+            <h2 class="section-title">Products</h2>
+            <div class="row" id="productList">
+                <!-- JavaScript will insert product cards here -->
+            </div>
+        </div>
+        
+       <a href="#products"> <div class="pagination">
+          <!-- Pagination buttons will be dynamically populated here -->
+      </div></a>
+ 
+
+    </section>
+  
+  
+    
+
+    <section class="test">
+
+     
+      <div class="full-width-header bg-dark">
+        <h1 class="header" data-key="our_success_stories">Our Success Stories</h1>
+      </div>
+      <div class="container my-5">
+        <div class="wave-container">
+          <!-- Placeholder for dynamically generated content -->
+          <div id="testimonial-container" class="row row-cols-1 row-cols-md-3 g-4"></div>
+        </div>
+      </div>
+    
+      <!-- Modal -->
+      <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="imageModalLabel" data-key="image_preview">Image Preview</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <img id="modalImage" src="" class="img-fluid" alt="Full Size Image">
+            </div>
+          </div>
+        </div>
+      </div>
+        
+        </section>
+
+
+          <section>
+        <!-- Team Section -->
+        <div id="team" class="section bg-light">
+            <div class="container">
+                <div class="section-title" data-key="meet_our_team">Meet Our Team</div>
+                <div class="row" id="team-members">
+                    <!-- سيتم هنا إضافة بطاقات أعضاء الفريق -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="about" class="about-section py-5 position-relative">
+      <!-- Top wave divider -->
+      <div class="custom-shape-divider-top-1652870044">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.37C410.63,40.13,498.66,38.18,598.12,48.76s195,18.65,278,55.18c13.42,6-1200,0-1200,0V120H0S200,74,321.39,56.37Z" class="shape-fill"></path>
+        </svg>
+      </div>
+    
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <!-- First Image -->
+            <img data-key="about_company_image_alt" src="image/sa.jpg" alt="Company Image" class="img-fluid rounded shadow">
+    
+            <!-- Second Image -->
+            <img src="image/0e34d8a6-4e31-4c53-aea8-4a3231acd62c.jpg" alt="Additional Image" class="img-fluid rounded shadow mt-4" style="border: 2px solid #ccc; padding: 10px;">
+          </div>
+          <div class="col-md-6 text-center text-md-left">
+            <!-- Title outside the text -->
+        
+        
+            <!-- Main content starts here -->
+            <h2 class="display-4 font-weight-bold" data-key="about_title">About Us</h2>
+            <p class="lead mb-4" data-key="about_description">
+                مرحبًا بكم في نوتريفا – فرع من جلوبال SARL. في نوتريفا، نؤمن إيمانًا راسخًا بأن كل فرد لديه القدرة على العيش حياة مليئة بالحيوية والصحة. كفرع من جلوبال SARL، تتمثل مهمتنا في تحقيق هذا الإمكان من خلال مكملات غذائية عالية الجودة تعزز الحياة اليومية. نحن ملتزمون بالتميز والابتكار، ونسعى لتحقيق تأثير عميق ودائم على صحة ورفاهية عملائنا في جميع أنحاء العالم.
+            </p>
+            <p data-key="about_founded">
+                نحن مدفوعون بمهمة قوية: إنشاء مكملات غذائية تحسن بشكل كبير جودة الحياة للأشخاص من جميع الأعمار. نعتقد أن الصحة الحقيقية في متناول الجميع، ويشعل هذا الالتزام كل ما نقوم به. منتجاتنا مصممة لتمكين الأفراد، ومساعدتهم على تحقيق الصحة المثلى والعيش بأفضل شكل.
+            </p>
+            <p data-key="about_values">
+                مبادئنا: الصدق: الشفافية هي حجر الزاوية لدينا. نضمن أن كل مكون، وكل عملية، وكل فائدة موضحة بوضوح لأننا نؤمن بأن الثقة هي أساس علاقتنا مع عملائنا.
+                المصداقية: تم بناء سمعتنا على التفاني المستمر للجودة والنزاهة. نحن ملتزمون بكسب والحفاظ على ثقة عملائنا من خلال التفوق المستمر.
+                التطوير: التحسين المستمر هو قلب عملياتنا. نحن نسعى بلا كلل إلى البحث الجديد، والتكنولوجيا، والأساليب لتحسين منتجاتنا وتأثيرها على صحتك.
+            </p>
+            <p data-key="about_values">
+                ما يميزنا: سلسلة إنتاج متقدمة: عمليتنا الإنتاجية هي معجزة من العلم والتكنولوجيا الحديثة. نحن نستخدم معدات متطورة وإجراءات صارمة لمراقبة الجودة لضمان أن كل مكمل غذائي ننتجه يكون بأعلى جودة. من توريد المواد الخام إلى التغليف النهائي، يتم مراقبة كل خطوة والتحكم فيها بدقة لضمان النقاء والقوة والسلامة.
+            </p>
+            <p data-key="about_values">
+                أسعار تنافسية: نحن نؤمن بأن المكملات الغذائية عالية الجودة يجب أن تكون متاحة للجميع. تعكس أسعارنا التنافسية التزامنا بتقديم قيمة استثنائية دون التضحية بالجودة.
+            </p>
+            <p data-key="about_values">
+                معالجة المخاوف المحتملة: نحن نفهم أن اختيار المكمل الغذائي المناسب يمكن أن يكون قرارًا حاسمًا، ونحن هنا لمعالجة أي مخاوف قد تكون لديك:
+            </p>
+            <p data-key="about_values">
+                ضمان الجودة: الجودة والسلامة هما الأساس. في نوتريفا، نلتزم بأعلى المعايير وحصلنا على ترخيص من منظمة الصحة العالمية (WHO)، مما يضمن أن منتجاتنا آمنة وفعالة وذات جودة عالية.
+            </p>
+            <p data-key="about_values">
+                الفعالية: هل تشعر بالقلق بشأن ما إذا كانت مكملاتنا ستعمل من أجلك؟ فريقنا من الخبراء، بما في ذلك جراح الصدر والطبيب العام والدكتور في الصيدلة، يصيغ كل منتج بعناية بناءً على أبحاث علمية صارمة لضمان تقديم فوائد حقيقية وملموسة.
+            </p>
+            <p data-key="about_values">
+                القدرة على تحمل التكاليف: يمكن أن تكون المكملات الغذائية عالية الجودة باهظة الثمن. نحن ملتزمون بتقديم أسعار تنافسية دون التضحية بالجودة، مما يجعل الصحة المثلى في متناول الجميع.
+            </p>
+            <p data-key="about_values">
+                الشفافية: من المهم معرفة ما تدخله إلى جسمك. نحن نوفر شفافية كاملة حول مكوناتنا وعملياتنا حتى تتمكن من اتخاذ قرارات مستنيرة بشأن صحتك.
+            </p>
+            <p data-key="about_values">
+                التميز المعترف به: نوتريفا مرخصة بفخر من قبل منظمة الصحة العالمية (WHO). هذا التقدير المرموق هو شهادة على التزامنا المستمر بأعلى معايير الجودة والسلامة. يعزز هذا ترخيص التزامنا بتقديم منتجات يمكنك الوثوق بها، مع العلم أنها تلبي المعايير الدولية الصارمة.
+            </p>
+        </div>
+        
+              <legend  class="social-icons mt-4" data-key="about_see_media">See our Media</legend>
+              <div class="social-icons mt-4" id="socialMediaLinks">
+                <!-- Social media links will be inserted here dynamically -->
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+      <!-- Bottom wave divider -->
+      <div class="custom-shape-divider-bottom-1652870044">
+          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path d="M985.47,84.2C931.52,69.2,877.61,59,823.66,45.64C754.37,29,685.94,14.32,614.33,7.11C551.72,1,488.72-1.46,426.06,5.71c-93.68,10.94-185.64,43.84-279.3,65.4C50.15,95.17,0,97.8,0,97.8V120H1200V97.8S1039.41,99.19,985.47,84.2Z" class="shape-fill"></path>
+          </svg>
+      </div>
+  </section>
+    
+    
+
+<section id="contact">
+  <!-- Page Header Section -->
+  <div class="page-header text-dark">
+   <div class="container">
+       <h1 data-key="contact_us">Contact Us</h1>
+       <p>We'd love to hear from you! Reach out to us with any questions or feedback.</p>
+   </div>
+ </div>
+ 
+<!-- Contact Form Section -->
+<!-- Contact Form Section -->
+<div class="contact-form">
+  <div class="container">
+      <div class="row">
+          <div class="col-md-6">
+              <h2 data-key="contact_form" data-key="contact_form.title">Contact Form</h2>
+              <form id="contactForm">
+                  <div class="mb-3">
+                      <label for="name" class="form-label"contact_form.name>Name</label>
+                      <input type="text" class="form-control" id="name" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="email" class="form-label"  data-key="contact_form.email">Email</label>
+                      <input type="email" class="form-control" id="email" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="message" class="form-label"  data-key="contact_form.message">Message</label>
+                      <textarea class="form-control" id="message" rows="5" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" data-key="submit">Submit</button>
+              </form>
+          </div>
+          <div class="col-md-6">
+            <div class="contact-details">
+              <h4>Contact Information</h4>
+              <p><strong data-key="email">Email:</strong> aymanewalker@gmail.com</p>
+              <p><strong data-key="phone">Phone:</strong> 0675437442</p>
+              <p><strong data-key="address">Address:</strong> يقع مرفقنا المتطور في البيز، سطيف، وهو منارة للابتكار والكفاءة. هنا، نمزج بين التكنولوجيا الحديثة والحكمة التقليدية لإنشاء مكملات غذائية تعزز الحياة حقًا. موقعنا أكثر من مجرد مكان؛ إنه المكان الذي يتحول فيه شغفنا بالصحة إلى حقيقة.
+              </p>
+          
+              <h4>رؤيتنا للمستقبل</h4>
+              <p>نتصور عالمًا تكون فيه الصحة المثلى والرفاهية في متناول الجميع. نحن ملتزمون بتوسيع نطاق منتجاتنا، ودمج أحدث التطورات العلمية، والتحسين المستمر لعروضنا. نحن نؤمن بمستقبل حيث تكون نوتريفا مرادفة للصحة والحيوية والرفاهية للجميع.
+              </p>
+          
+              <h4>انضم إلينا في رحلتنا</h4>
+              <p>ندعوك للانضمام إلينا في مهمتنا لتحسين الصحة والرفاهية. اختبر القوة التحويلية لمكملات نوتريفا وشاهد الفرق الذي يمكن أن تحدثه في حياتك اليومية. معًا، يمكننا إنشاء مستقبل أكثر صحة وإشراقًا.
+              </p>
+          
+              <h4>اتصل بنا</h4>
+              <p>لمزيد من المعلومات حول منتجاتنا وكيف يمكننا مساعدتك في تحقيق أهدافك الصحية، يرجى التواصل معنا. نحن هنا لدعمك في كل خطوة من الطريق.
+              </p>
+          
+              <p><strong>نوتريفا – تمكين الحياة، مكمل غذائي واحد في كل مرة.</strong></p>
+          </div>          
+              <div class="contact-map">
+                  <!-- Embed Google Map -->
+                  <iframe src="https://www.google.com/maps/embed?pb=YOUR_GOOGLE_MAP_IFRAME_CODE_HERE" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+</section>
+
+   <script src="script.js" ></script>
+     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/l10n.js/2.0.0/l10n.min.js"></script>
+    <script>/*
+async function fetchTranslations(lang) {
+  try {
+    const response = await fetch(`${lang}.json`);
+    if (!response.ok) {
+      throw new Error('Failed to fetch translation file');
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching translations:', error);
+    return null;
+  }
+}
+
+function setLanguage(lang) {
+  fetchTranslations(lang).then(translations => {
+    if (!translations) {
+      console.error('No translations available');
+      return;
+    }
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      const translation = translations[key];
+      if (translation) {
+        el.textContent = translation;
+      } else {
+        console.warn(`No translation found for key: ${key}`);
+      }
+    });
+    document.documentElement.lang = lang;
+    if (lang === 'ar') {
+      document.documentElement.dir = 'rtl';
+      document.body.classList.add('rtl');
+      document.body.classList.remove('ltr');
+    } else {
+      document.documentElement.dir = 'ltr';
+      document.body.classList.add('ltr');
+      document.body.classList.remove('rtl');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setLanguage('en'); // Set default language
+});
+
+document.querySelector('[data-key="en_button"]').addEventListener('click', () => setLanguage('en'));
+document.querySelector('[data-key="ar_button"]').addEventListener('click', () => setLanguage('ar'));
+*/
+</script>  
+  
+    <script>
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('contactForm');
+      
+        form.addEventListener('submit', async function(event) {
+          event.preventDefault();
+      
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const message = document.getElementById('message').value;
+      
+          try {
+            const response = await fetch('http://127.0.0.1:3000/api/contact', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                message: message
+              })
+            });
+      
+            if (response.ok) {
+              alert('Message sent successfully!');
+              form.reset();
+            } else {
+              alert('Failed to send message.');
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('Failed to send message.');
+          }
+        });
+      });
+
+
+
+  
+        // Function to fetch social media links from the backend
+        async function fetchSocialMediaLinks() {
+            try {
+                const response = await fetch('http://127.0.0.1:3000/social-media');
+                if (response.ok) {
+                    const socialMediaLinks = await response.json();
+                    const socialMediaContainer = document.getElementById('socialMediaLinks');
+                    
+                    // Clear any existing content
+                    socialMediaContainer.innerHTML = '';
+
+                    // Iterate through each social media link and create HTML elements
+                    socialMediaLinks.forEach(link => {
+                        if (link.facebook) {
+                            const fbLink = document.createElement('a');
+                            fbLink.href = link.facebook;
+                            fbLink.target = '_blank';
+                            fbLink.classList.add('text-dark', 'mr-3');
+                            fbLink.innerHTML = '<i class="fab fa-facebook fa-2x"></i>';
+                            socialMediaContainer.appendChild(fbLink);
+                        }
+                        if (link.instagram) {
+                            const igLink = document.createElement('a');
+                            igLink.href = link.instagram;
+                            igLink.target = '_blank';
+                            igLink.classList.add('text-dark', 'mr-3');
+                            igLink.innerHTML = '<i class="fab fa-instagram fa-2x"></i>';
+                            socialMediaContainer.appendChild(igLink);
+                        }
+                        if (link.tiktok) {
+                            const ttLink = document.createElement('a');
+                            ttLink.href = link.tiktok;
+                            ttLink.target = '_blank';
+                            ttLink.classList.add('text-dark');
+                            ttLink.innerHTML = '<i class="fab fa-tiktok fa-2x"></i>';
+                            socialMediaContainer.appendChild(ttLink);
+                        }
+                    });
+                } else {
+                    console.error('Failed to fetch social media links');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Call the function to fetch and display the social media links
+        fetchSocialMediaLinks();
+  
+    
+
+        async function fetchTeamMembers() {
+    try {
+        const response = await fetch('http://127.0.0.1:3000/team-members');
+        if (response.ok) {
+            const teamMembers = await response.json();
+            const teamMembersContainer = document.getElementById('team-members');
+            teamMembersContainer.innerHTML = ''; // تفريغ المحتوى الحالي
+            teamMembers.forEach(member => {
+                const memberDiv = document.createElement('div');
+                memberDiv.className = 'col-md-4 team-member';
+                memberDiv.innerHTML = `
+                    <img src="http://127.0.0.1:3000/images/${member.image}" alt="${member.name}">
+                    <h4>${member.name}</h4>
+                    <p>${member.position}</p>
+                `;
+                teamMembersContainer.appendChild(memberDiv);
+            });
+        } else {
+            console.error('Failed to fetch team members:', response.statusText);
+        }
+    } catch (error) {
+        console.error('Error fetching team members:', error);
+    }
+}
+
+// جلب أعضاء الفريق عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', fetchTeamMembers);
+
+      </script>
+  </body>
+</html>

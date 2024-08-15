@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+  <style>
+      .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            height: 100vh;
+        }
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .error-message {
+      color: red;
+      display: none;
+    }
+    
+  </style>
+</head>
+<body>
+
+
+  <div class="wrapper">
+    <div class="body-overlay"></div>
+    <!-- Sidebar -->
+    <nav id="sidebar" style="background-color: #f1fbff;">
+        <div class="sidebar-header">
+            <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+        </div>
+        <ul class="list-unstyled components">
+            <li class="active">
+                <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                <span>Dashboard</span></a>
+            </li>
+            <li>
+                <a href="viewMessages.html">
+                    <i class="material-icons">mail</i>
+                    <span>View Messages</span>
+                </a>
+            </li>
+            <li>
+                <a href="register.html">
+                    <i class="material-icons">person</i>
+                    <span>Register</span>
+                </a>
+            </li>
+            <li>
+                <a href="addTestimonials.html">
+                    <i class="material-icons">add_circle_outline</i>
+                    <span>Add Testimonials</span>
+                </a>
+            </li>
+            <li>
+                <a href="addSocialMedia.html">
+                    <i class="material-icons">add_circle_outline</i>
+                    <span>Add Social Media</span>
+                </a>
+            </li>
+            <li>
+                <a href="Group Members.html">
+                    <i class="material-icons">group</i>
+                    <span>Meet Our Team</span>
+                </a>
+            </li>
+            <li>
+              <a href="addSupplementModal.html">
+                  <i class="material-icons">add_shopping_cart</i>
+                  <span>Add Product</span>
+              </a>
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                <i class="material-icons">logout</i>
+                Logout
+            </a>
+        </div>
+    </nav>
+
+
+
+  <div class="container mt-5">
+    <h1>Create an Account</h1>
+    <form id="registerForm" method="POST" action="http://127.0.0.1:5502/api/register">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+      </div>
+      <div class="error-message" id="errorMessage"></div>
+      <button type="submit" class="btn btn-primary">Register</button>
+   
+    </form>
+  </div>
+
+  <!-- تضمين مكتبة Axios من CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const registerForm = document.getElementById('registerForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const backButton = document.getElementById('backButton');
+        const logoutButton = document.getElementById('logoutButton');
+
+        registerForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            axios.post('http://127.0.0.1:3000/api/users/register', {
+                email: email,
+                password: password
+            })
+            .then(function(response) {
+                console.log('User registered successfully:', response.data);
+                errorMessage.style.display = 'none';
+                alert('User registered successfully');
+            })
+            .catch(function(error) {
+                if (error.response) {
+                    console.error('Registration failed:', error.response.data);
+                    errorMessage.textContent = `Registration failed: ${error.response.data.message || 'An unknown error occurred'}`;
+                    errorMessage.style.display = 'block';
+                } else {
+                    console.error('Error:', error.message);
+                    errorMessage.textContent = `Error: ${error.message}`;
+                    errorMessage.style.display = 'block';
+                }
+            });
+        });
+
+        backButton.addEventListener('click', function() {
+            window.location.href = 'addSupplementModal.html'; // استبدل هذا بالمسار الفعلي لصفحة الرجوع
+        });
+
+        logoutButton.addEventListener('click', function() {
+            window.location.href = 'login.html'; // استبدل هذا بالمسار الفعلي لتسجيل الخروج
+        });
+    });
+  </script>
+</body>
+</html>

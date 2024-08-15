@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add and Manage Social Media Links</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            height: 100vh;
+        }
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: #f1fbff;
+        }
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        #content {
+            width: 100%;
+            padding: 20px;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px; /* تقليل الحجم */
+            margin-top: 20px;
+        }
+        
+      
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="body-overlay"></div>
+        <!-- Sidebar -->
+        <nav id="sidebar" style="background-color: #f1fbff;">
+            <div class="sidebar-header">
+                <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                    <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="viewMessages.html">
+                        <i class="material-icons">mail</i>
+                        <span>View Messages</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="register.html">
+                        <i class="material-icons">person</i>
+                        <span>Register</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addTestimonials.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Testimonials</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSocialMedia.html">
+                        <i class="material-icons">add_circle_outline</i>
+                        <span>Add Social Media</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="Group Members.html">
+                        <i class="material-icons">group</i>
+                        <span>Meet Our Team</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="addSupplementModal.html">
+                        <i class="material-icons">add_shopping_cart</i>
+                        <span>Add Product</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                    <i class="material-icons">logout</i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+  
+
+    <div class="container mt-5">
+        <h2>Add Social Media Links</h2>
+        <form id="socialMediaForm">
+            <div class="mb-3">
+                <label for="facebook" class="form-label">Facebook</label>
+                <input type="url" class="form-control" id="facebook" placeholder="Enter Facebook URL">
+            </div>
+            <div class="mb-3">
+                <label for="instagram" class="form-label">Instagram</label>
+                <input type="url" class="form-control" id="instagram" placeholder="Enter Instagram URL">
+            </div>
+            <div class="mb-3">
+                <label for="tiktok" class="form-label">TikTok</label>
+                <input type="url" class="form-control" id="tiktok" placeholder="Enter TikTok URL">
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+
+        <hr>
+
+        <h2>Saved Social Media Links</h2>
+        <ul id="socialMediaList" class="list-group">
+            <!-- Social media links will be inserted here -->
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Function to fetch and display social media links
+            async function fetchAndDisplaySocialMediaLinks() {
+                try {
+                    const response = await fetch('http://127.0.0.1:3000/social-media');
+                    if (response.ok) {
+                        const socialMediaLinks = await response.json();
+                        const socialMediaList = document.getElementById('socialMediaList');
+                        socialMediaList.innerHTML = ''; // Clear previous list
+
+                        socialMediaLinks.forEach(link => {
+                            const listItem = document.createElement('li');
+                            listItem.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center');
+                            listItem.innerHTML = `
+                                <span>
+                                    <a href="${link.facebook}" target="_blank" class="text-dark mr-3"><i class="fab fa-facebook fa-2x"></i></a>
+                                    <a href="${link.instagram}" target="_blank" class="text-dark mr-3"><i class="fab fa-instagram fa-2x"></i></a>
+                                    <a href="${link.tiktok}" target="_blank" class="text-dark"><i class="fab fa-tiktok fa-2x"></i></a>
+                                </span>
+                                <button class="btn btn-danger btn-sm delete-btn" data-id="${link._id}">Delete</button>
+                            `;
+                            socialMediaList.appendChild(listItem);
+
+                            // Attach event listener to delete button
+                            const deleteButton = listItem.querySelector('.delete-btn');
+                            deleteButton.addEventListener('click', async function() {
+                                const deleteUrl = `http://127.0.0.1:3000/social-media/${link._id}`;
+                                try {
+                                    const deleteResponse = await fetch(deleteUrl, {
+                                        method: 'DELETE'
+                                    });
+                                    if (deleteResponse.ok) {
+                                        alert('Social media link deleted successfully!');
+                                        // Re-fetch and re-display updated list after deletion
+                                        fetchAndDisplaySocialMediaLinks();
+                                    } else {
+                                        const errorData = await deleteResponse.json();
+                                        alert('Failed to delete social media link: ' + errorData.error);
+                                    }
+                                } catch (error) {
+                                    console.error('Error:', error);
+                                    alert('Failed to delete social media link.');
+                                }
+                            });
+                        });
+                    } else {
+                        console.error('Failed to fetch social media links');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            }
+
+            // Call the function to fetch and display social media links on page load
+            fetchAndDisplaySocialMediaLinks();
+
+            // Add event listener for form submission
+            document.getElementById('socialMediaForm').addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const facebook = document.getElementById('facebook').value;
+                const instagram = document.getElementById('instagram').value;
+                const tiktok = document.getElementById('tiktok').value;
+
+                try {
+                    const response = await fetch('http://127.0.0.1:3000/social-media', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            facebook: facebook,
+                            instagram: instagram,
+                            tiktok: tiktok
+                        })
+                    });
+
+                    if (response.ok) {
+                        alert('Social media links saved successfully!');
+                        document.getElementById('socialMediaForm').reset();
+                        // Re-fetch and re-display updated list after adding new link
+                        fetchAndDisplaySocialMediaLinks();
+                    } else {
+                        const errorData = await response.json();
+                        alert('Failed to save social media links: ' + errorData.error);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Failed to save social media links.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

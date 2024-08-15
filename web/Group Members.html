@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add team members</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!----css3---->
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+</head>
+<style>
+         .wrapper {
+        display: flex;
+        width: 100%;
+        align-items: stretch;
+    }
+    #sidebar {
+        min-width: 250px;
+        max-width: 250px;
+        height: 100vh;
+    }
+    .sidebar-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 10px;
+        background-color: #f1fbff;
+    }
+    .sidebar-footer a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+    }
+    .container {
+        max-width: 600px; /* تقليل الحجم */
+        margin-top: 20px;
+    }
+    .section-title {
+        font-size: 1.5rem; /* تقليل حجم الخط */
+        text-align: center;
+        margin-bottom: 20px; /* تقليل الهامش السفلي */
+    }
+    .bg-light {
+        padding: 20px; /* تقليل الحشوة */
+    }
+    .team-member {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .team-member img {
+        max-width: 100px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+    }
+</style>
+<body>
+
+  <div class="wrapper">
+    <div class="body-overlay"></div>
+    <!-- Sidebar -->
+    <nav id="sidebar" style="background-color: #f1fbff;">
+        <div class="sidebar-header">
+            <a class="navbar-brand" href="#"><span class="h3 text-success">Nutriva</span></a>
+        </div>
+        <ul class="list-unstyled components">
+            <li class="active">
+                <a href="dashboard.html" class="dashboard"><i class="material-icons">dashboard</i>
+                <span>Dashboard</span></a>
+            </li>
+            <li>
+                <a href="viewMessages.html">
+                    <i class="material-icons">mail</i>
+                    <span>View Messages</span>
+                </a>
+            </li>
+            <li>
+                <a href="register.html">
+                    <i class="material-icons">person</i>
+                    <span>Register</span>
+                </a>
+            </li>
+            <li>
+                <a href="addTestimonials.html">
+                    <i class="material-icons">add_circle_outline</i>
+                    <span>Add Testimonials</span>
+                </a>
+            </li>
+            <li>
+                <a href="addSocialMedia.html">
+                    <i class="material-icons">add_circle_outline</i>
+                    <span>Add Social Media</span>
+                </a>
+            </li>
+            <li>
+                <a href="Group Members.html">
+                    <i class="material-icons">group</i>
+                    <span>Meet Our Team</span>
+                </a>
+            </li>
+            <li>
+                <a href="addSupplementModal.html">
+                    <i class="material-icons">add_shopping_cart</i>
+                    <span>Add Product</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="#" id="logoutButton" class="btn btn-danger btn-block">
+                <i class="material-icons">logout</i>
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Add Team Members</h2>
+        <form id="teamMembersForm" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter member's name" required>
+            </div>
+            <div class="mb-3">
+                <label for="position" class="form-label">Position</label>
+                <input type="text" class="form-control" id="position" placeholder="Enter member's position" required>
+            </div>
+            <div class="mb-3">
+                <label for="bio" class="form-label">Bio</label>
+                <textarea class="form-control" id="bio" rows="5" placeholder="Enter member's bio" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="image" class="form-label">Image</label>
+                <input type="file" class="form-control" id="image" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Member</button>
+        </form>
+    </div>
+    <section>
+        <div id="team" class="section bg-light mt-5">
+            <div class="container">
+                <div class="section-title">Meet Our Team</div>
+                <div class="row" id="team-members">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        async function fetchTeamMembers() {
+            try {
+                const response = await fetch('http://127.0.0.1:3000/team-members');
+                if (response.ok) {
+                    const teamMembers = await response.json();
+                    const teamMembersContainer = document.getElementById('team-members');
+                    teamMembersContainer.innerHTML = '';
+                    teamMembers.forEach(member => {
+                        displayMember(member);
+                    });
+                } else {
+                    console.error('Failed to fetch team members:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Error fetching team members:', error);
+            }
+        }
+
+        function displayMember(member) {
+            const teamMembersContainer = document.getElementById('team-members');
+            const memberDiv = document.createElement('div');
+            memberDiv.className = 'col-md-4 team-member';
+            memberDiv.innerHTML = `
+                <img src="http://127.0.0.1:3000/images/${member.image}" alt="${member.name}" class="img-fluid">
+                <h4>${member.name}</h4>
+                <p>${member.position}</p>
+                <button class="btn btn-danger" onclick="deleteMember('${member._id}')">Delete</button>
+            `;
+            teamMembersContainer.appendChild(memberDiv);
+        }
+
+        async function deleteMember(memberId) {
+            try {
+                const response = await fetch(`http://127.0.0.1:3000/team-members/${memberId}`, {
+                    method: 'DELETE',
+                });
+
+                if (response.ok) {
+                    alert('Team member deleted successfully!');
+                    fetchTeamMembers();
+                } else {
+                    const errorText = await response.text();
+                    alert('Failed to delete team member: ' + errorText);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to delete team member.');
+            }
+        }
+
+        document.getElementById('teamMembersForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const position = document.getElementById('position').value;
+            const bio = document.getElementById('bio').value;
+            const imageInput = document.getElementById('image');
+            const formData = new FormData();
+
+            formData.append('name', name);
+            formData.append('position', position);
+            formData.append('bio', bio);
+            formData.append('image', imageInput.files[0]);
+
+            try {
+                const response = await fetch('http://127.0.0.1:3000/team-members', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alert('Team member added successfully!');
+                    document.getElementById('teamMembersForm').reset();
+                    fetchTeamMembers();
+                } else {
+                    const errorData = await response.json();
+                    alert('Failed to add team member: ' + errorData.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to add team member.');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', fetchTeamMembers);
+    </script>
+</body>
+</html>

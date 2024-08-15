@@ -1,0 +1,31 @@
+{
+    "home": "Home",
+    "products": "Products",
+    "about": "About",
+    "contact": "Contact",
+    "title": "Welcome to Nutriva world",
+    "carousel_2": "Second slide label",
+    "carousel_3": "Third slide label",
+    "learn_more": "Learn more",
+    "our_success_stories": "Our Success Stories",
+    "image_preview": "Image Preview",
+    "meet_our_team": "Meet Our Team",
+    "about_title": "About Us",
+    "about_description": "Welcome to Nutriva, where innovation meets excellence. We are committed to delivering top-quality products and exceptional services to our clients. Our mission is to [briefly state your mission].",
+    "about_founded": "Founded in [Year], we have consistently grown and evolved, adapting to the latest trends and technologies to better serve our customers. Our team of dedicated professionals is here to support you at every step.",
+    "about_values": "We value [state core values like Integrity, Innovation, Customer Satisfaction, etc.]. Join us on our journey to success and let's create something amazing together.",
+    "about_see_media": "See our Media",
+    "contact_us": "Contact Us",
+    "contact_form": {
+      "title": "Contact Form",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "submit": "Submit",
+    "contact_info": "Contact Information",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address"
+  }
+  
